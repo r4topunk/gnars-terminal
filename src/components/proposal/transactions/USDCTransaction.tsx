@@ -1,4 +1,4 @@
-import { Box, Heading, Text } from '@chakra-ui/react';
+import { Box, Heading, HStack, Image, Text } from '@chakra-ui/react';
 import { FormattedAddress } from '@/components/utils/ethereum';
 
 interface USDCTransactionProps {
@@ -13,13 +13,25 @@ const USDCTransaction: React.FC<USDCTransactionProps> = ({ index, to, value }) =
             <Heading size="sm" mb={2}>
                 Transaction {index + 1}: USDC Transfer
             </Heading>
-            <Text display="flex" alignItems="center">
-                <strong>To:</strong>
+            <HStack gap={2} align="center" mt={2}>
+
+                <Text display="flex" alignItems="center">
+                    <strong>To:</strong>
+                </Text>
                 <FormattedAddress address={to} />
-            </Text>
-            <Text>
-                <strong>Value:</strong> {value} USDC
-            </Text>
+            </HStack>
+            <HStack gap={2} align="center" mt={2}>
+                <Text>
+                    <strong>Value:</strong> {value}
+                </Text>
+                <Image
+                    src="/images/usd-coin-usdc-logo.png"
+                    alt="USDC Logo"
+                    boxSize="20px"
+                    objectFit="contain"
+                />
+                USDC
+            </HStack>
         </Box>
     );
 };
