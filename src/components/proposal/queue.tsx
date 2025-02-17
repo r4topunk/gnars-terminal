@@ -48,19 +48,10 @@ function QueueProposal({ proposal, setProposal }: QueueProposalProps) {
   };
 
   if (
-    ![Status.SUCCEEDED, Status.QUEUED].includes(proposalStatus) ||
+    proposalStatus !== Status.SUCCEEDED ||
     !isAddressEqualTo(proposal.proposer, address)
   ) {
     return null;
-  }
-
-  if (proposalStatus === Status.QUEUED && proposalEta && proposalEta > 0n) {
-    return (
-      <Text fontSize={'xs'} w={'full'} textAlign={'center'}>
-        Time until proposal execution:{' '}
-        <Countdown date={parseInt(proposalEta.toString()) * 1000} />
-      </Text>
-    );
   }
 
   return (
