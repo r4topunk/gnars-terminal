@@ -10,7 +10,7 @@ const requestSchema = z.object({
   targetUrl: z.string(),
   title: z.string().optional(),
   body: z.string().optional(),
-  fid: z.number().optional(), // Make FID optional
+  fid: z.number().optional(),
 });
 
 export async function POST(request: NextRequest) {
